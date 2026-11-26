@@ -1,2 +1,23 @@
 # mtm6302-final-cava0143
 Repository for the Final Project of JS Course
+
+# Movie Night Generator
+
+A responsive, cinema-inspired web application designed to help users quickly decide what to watch by recommending random movies based on their preferred genre, complete with local browsing and watched-history tracking.
+
+## Project Roles
+* **Developer:** Gabriela Simoes (`@gabicsimoes`)
+* **Client:** Sam Tyrie
+* **Course:** 26F_MTM6302_010 Web Development with JavaScript
+
+## Project Overview
+Movie Night Generator helps people who struggle to decide what to watch. Users pick a genre and get a random movie recommendation with its title, poster and description, or browse the full collection and open any movie for more details. The app uses a local collection of 24 movies, with no account or API required, and remembers the user's choices with Local Storage.
+
+This repository currently contains the planning documents for Milestone 2. The working application will be added in later milestones.
+
+## Documentation (`docs/`)
+* [Client Project Brief (Milestone 1)](./docs/mtm6302-milestone-1-tyri0004.pdf)
+* [Application Plan and Architecture (Milestone 2)](./docs/mtm6302-milestone-2-cava0143.pdf)
+* [Low-Fidelity Wireframes - Desketop](wireframes/lo-fi_desktop-overview.png)
+* [Low-Fidelity Wireframes - Phone (Button Disabled)](wireframes/lo-fi_phone_btn-disabled.png)
+* [Low-Fidelity Wireframes - Phone (Button Abled)](wireframes/lo-fi_phone_btn-able.png)
