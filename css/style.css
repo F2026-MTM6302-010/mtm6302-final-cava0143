@@ -43,7 +43,7 @@ body {
   outline-offset: 3px;
 }
 
-/* Disabled: dashed border and dim, so it does not rely on colour alone */
+/* Generate btn - Disabled: dashed border and dim, so it does not rely on colour alone */
 .btn:disabled {
   background: var(--surface);
   color: var(--text-muted);
@@ -115,4 +115,10 @@ h2 {
 
 #no-movies-message {
   border: 2px solid var(--accent-2);
+}
+
+/* ===== GENERATOR ===== */
+/* applying a style to the generate btn occupies the whole widht to creates more impact to the user once he picks a genre */
+#generate-btn {
+  width: 100%;
 }
