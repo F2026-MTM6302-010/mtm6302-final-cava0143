@@ -207,3 +207,49 @@ h2 {
   color: var(--accent);
   font-size: 0.9rem;
 }
+
+/* ===== EXPANDED VIEW (overlay) ===== */
+/* this style is for the expanded view of the movie after the user click on it and how it'll look like. it's an overlay that will cover the whole page with the movie details in a box */
+#details-view {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Only use flex when the view is not hidden */
+#details-view:not([hidden]) {
+  display: flex;
+}
+
+#details-content {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#details-content h3,
+#details-content p {
+  margin: 0;
+}
+
+#details-poster {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  align-self: center;
+}
+
+#close-details-btn {
+  align-self: flex-end;
+}
