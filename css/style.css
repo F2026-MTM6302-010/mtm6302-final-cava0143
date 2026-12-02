@@ -253,3 +253,9 @@ h2 {
 #close-details-btn {
   align-self: flex-end;
 }
+
+/* ===== CLEAR SAVED DATA ===== */
+/* clear saved data btn to fits the full widht of the page */
+#clear-btn {
+  width: 100%;
+}
