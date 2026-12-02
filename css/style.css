@@ -1,6 +1,68 @@
-body {
-  background-color: #2b2b2b;
-  color: white;
-  font-family: sans-serif;
+/* ===== COLOUR VARIABLES ===== */
+/* Change according to desired colour palette and set the whole website visual colour standards of the palette here and the whole site updates. */
+:root {
+  --bg: #1e1e1e; /* charcoal background */
+  --surface: #2b2b2b; /* cards and panels */
+  --text: #f5f5f5; /* main text */
+  --text-muted: #b8b8b8; /* secondary text */
+  --accent: #b6ff3b; /* lime green: selected and active */
+  --accent-2: #ff4fa3; /* pink: hover and highlights */
+  --border: #4a4a4a;
 }
+
+/* ===== BASE ===== */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ===== SHARED BUTTON STYLE ===== */
+/* I noticed undr Cat Cafe Assignment that was a way to maintain all the btn with the same style and I'm trying to do the same thing here */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #111111;
+  border: 2px solid var(--accent);
+  border-radius: 1000px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.6;
+}
+
+/* Visible keyboard focus */
+.btn:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* Disabled: dashed border and dim, so it does not rely on colour alone */
+.btn:disabled {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-style: dashed;
+  border-color: var(--border);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Selected genre: pink fill plus a check mark */
+.genre-btn[aria-pressed="true"] {
+  background: var(--accent-2);
+  color: #111111;
+  border-color: var(--accent-2);
+}
+
+.genre-btn[aria-pressed="true"]::before {
+  content: "\2713\00a0"; /* to put a checkmark before the genre selected text */
+}
+
+
 
