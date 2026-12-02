@@ -15,7 +15,7 @@
     <main>
         <!-- F1: Genre Selection -->
          <section aria-labelledby="genre-heading">
-            <h2 id="genre-heading">Genre selection</h2>
+            <h2 id="genre-heading">Genre Selection</h2>
             <p>Select your preferred genre, then generate a movie!</p>
 
             <div id="genre-buttons">
@@ -32,7 +32,7 @@
 
         <!-- F2: Movie generator -->
          <section aria-labelledby="generator-heading">
-            <h2 id="generator-heading">Movie generator</h2>
+            <h2 id="generator-heading">Movie Generator</h2>
             <button type="button" id="generate-btn" class="btn" disabled>Generate</button>
 
             <!-- Result area: hidden until a movie is generated (remove "hidden" to inspect it) -->
@@ -54,6 +54,53 @@
       <!-- Empty-genre message: hidden until a genre has no movies left -->
       <p id="no-movies-message" role="status" hidden>No more movies available in this genre. Try another genre!</p>
          </section>
+
+         <!-- Part 2 of the work here: browse movies, expanded view, Clear Saved Data -->
+          <!-- F3: Movie details -->
+           <section aria-labelledby="movie-details-heading">
+            <h2 id="movie-details-heading">Movie Details</h2>
+            <p>Select a movie to see more details.</p>
+
+            <!-- Sample cards for the prototype. Later, JavaScript will build all 24 cards here from the movies array. -->
+      <div id="movie-grid">
+        <button type="button" class="movie-card" data-id="coco-2017">
+          <img src="images/coco-2017.jpg" alt="Poster of Coco">
+          <span class="movie-title">Coco</span>
+          <span class="watched-badge" hidden>&#10003; Watched</span>
+        </button>
+
+        <button type="button" class="movie-card" data-id="the-hangover-2009">
+          <img src="images/the-hangover-2009.jpg" alt="Poster of The Hangover">
+          <span class="movie-title">The Hangover</span>
+          <span class="watched-badge" hidden>&#10003; Watched</span>
+        </button>
+
+        <button type="button" class="movie-card" data-id="the-matrix-1999">
+          <img src="images/the-matrix-1999.jpg" alt="Poster of The Matrix">
+          <span class="movie-title">The Matrix</span>
+          <span class="watched-badge" hidden>&#10003; Watched</span>
+        </button>
+      </div>
+           </section>
+
+           <!-- Expanded view of a movie: hidden until a card is clicked (remove "hidden" to inspect it) -->
+    <div id="details-view" role="dialog" aria-modal="true" aria-labelledby="details-title" hidden>
+      <div id="details-content">
+        <button type="button" id="close-details-btn" class="btn">Close</button>
+        <img id="details-poster" src="images/coco-2017.jpg" alt="Poster of Coco">
+        <h3 id="details-title">Coco</h3>
+        <p id="details-genre">Genre: Animation</p>
+        <p id="details-description">Miguel dreams of becoming a musician, even though his family bans music. His journey takes him to the Land of the Dead, where he uncovers his family's secrets.</p>
+        <button type="button" id="details-watched-btn" class="btn">Already Watched?</button>
+        <p id="details-message" role="status">Movie removed from list!</p>
+      </div>
+    </div>
+
+    <!-- Supporting feature: Clear saved data -->
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved Information</h2>
+      <button type="button" id="clear-btn" class="btn">Clear Saved Data</button>
+    </section>
 
 
 
