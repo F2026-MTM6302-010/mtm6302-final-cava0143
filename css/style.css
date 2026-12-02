@@ -259,3 +259,64 @@ h2 {
 #clear-btn {
   width: 100%;
 }
+
+/* ===== MEDIA QUERY (desktop) ===== */
+/* style for wide screens, since I started mobile first now i'm just stylizing how the page it'll look like in bigger screen such as desktop */
+/* the media query of desktop is following the wireframes with small subtle differences */
+@media (min-width: 768px) {
+
+  /* Header: title on the left, intro on the right */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  h1,
+  header p {
+    margin: 0;
+  }
+
+  /* btns don't need the full widht anymore */
+  #generate-btn,
+  #clear-btn {
+    width: auto;
+  }
+
+  /* Clear Saved Data goes to the right, as in the wireframe */
+  #clear-btn {
+    display: block;
+    margin-left: auto;
+  }
+
+  /* Result card: poster on the left, info on the right 
+but this could change after js once I'm justing styling beforehand how I expect the layout of it which is turns to a row with the poster besides the text */
+  #result-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* a fixed width to avoid the poster stretch */
+  #result-poster {
+    width: 220px;
+    max-width: none;
+    align-self: flex-start;
+  }
+
+  #result-info {
+    flex: 1;
+  }
+
+  #result-buttons {
+    flex-direction: row;
+  }
+
+  /* Browse grid: 4 columns/ 4 movies per row */
+  #movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
