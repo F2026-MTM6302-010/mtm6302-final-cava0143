@@ -7,8 +7,77 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Movie Night Generator</h1>
+    <header>
+        <h1>Movie Night Generator</h1>
+        <p>Can't decide what to watch? Pick a genre and get a random movie recommendation.</p>
+    </header>
 
+    <main>
+        <!-- F1: Genre Selection -->
+         <section aria-labelledby="genre-heading">
+            <h2 id="genre-heading">Genre selection</h2>
+            <p>Select your preferred genre, then generate a movie!</p>
+
+            <div id="genre-buttons">
+        <button type="button" class="btn genre-btn" data-genre="Comedy" aria-pressed="false">Comedy</button>
+        <button type="button" class="btn genre-btn" data-genre="Drama" aria-pressed="false">Drama</button>
+        <button type="button" class="btn genre-btn" data-genre="Animation" aria-pressed="false">Animation</button>
+        <button type="button" class="btn genre-btn" data-genre="Action" aria-pressed="false">Action</button>
+        <button type="button" class="btn genre-btn" data-genre="Science Fiction" aria-pressed="false">Sci-Fi</button>
+        <button type="button" class="btn genre-btn" data-genre="Romance" aria-pressed="false">Romance</button>
+      </div>
+
+      <p id="status-message" role="status">Select your preferred genre to get started!</p>
+         </section>
+
+        <!-- F2: Movie generator -->
+         <section aria-labelledby="generator-heading">
+            <h2 id="generator-heading">Movie generator</h2>
+            <button type="button" id="generate-btn" class="btn" disabled>Generate</button>
+
+            <!-- Result area: hidden until a movie is generated (remove "hidden" to inspect it) -->
+      <div id="result-area" hidden>
+        <article id="result-card">
+          <img id="result-poster" src="images/coco-2017.jpg" alt="Poster of Coco">
+          <div id="result-info">
+            <h3 id="result-title">Coco</h3>
+            <p id="result-description">Miguel dreams of becoming a musician, even though his family bans music. His journey takes him to the Land of the Dead, where he uncovers his family's secrets.</p>
+            <div id="result-buttons">
+              <button type="button" id="generate-again-btn" class="btn">Generate Again</button>
+              <button type="button" id="watched-btn" class="btn">Already Watched?</button>
+            </div>
+            <p id="result-message" role="status">Movie removed from list!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty-genre message: hidden until a genre has no movies left -->
+      <p id="no-movies-message" role="status" hidden>No more movies available in this genre. Try another genre!</p>
+         </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </main>
+    
+
+    <!-- Movie data lives in its own file because the arra is long. -->
     <script src="js/movies.js"></script> <!-- to save just the movie data without putting everything together once this array is too big already; it loads before cript.js -->
     <script src="js/script.js"></script>
 </body>
