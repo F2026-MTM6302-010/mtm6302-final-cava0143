@@ -154,3 +154,56 @@ h2 {
   gap: 0.5rem;
   margin-top: 1rem;
 }
+
+/* ===== BROWSE GRID ===== */
+/* Grid for the cards of the movies, 2 cards at a time proportionally */
+#movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+/* this is the style of the card properly, how it looks like visually */
+.movie-card {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+/* creating a hover pink-ish stage to the cards */
+.movie-card:hover {
+  opacity: 0.85;
+  border-color: var(--accent-2);
+}
+
+/* the "hover" stage for "tab" users, same as the hover for those who uses the keyboard to navigate but a little bit more noticeable */
+.movie-card:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* the size of each card and styling all the images to be the same size */
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.movie-title {
+  font-weight: bold;
+}
+
+.watched-badge {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
