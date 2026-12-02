@@ -122,3 +122,35 @@ h2 {
 #generate-btn {
   width: 100%;
 }
+
+/* These are the style of the results stage of the card (the movie shown after clicking generate) and its information that we'll gonna see afterwards during/after js so could be changed at some time */
+#result-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#result-poster {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  align-self: center;
+}
+
+#result-info h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+#result-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
