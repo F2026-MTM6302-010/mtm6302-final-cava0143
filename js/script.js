@@ -1,8 +1,78 @@
-// ===== MOVIE DATA =====
+// ===== START TOUGHT PROCESS - MOVIE DATA ===== //
 // The list of genres shown as buttons.
 // "id" is the value used inside each movie; "title" is the text shown on the page.
 // As I planned under Milestone 2, I decided to collect all the data for all the movies and create the array of movies first and then work on the html because this tought process helps to understand the idea and maintain my organization
 
+// ===== MY JS PLAN ===== //
+// Movie Night Generator - script.js
+// STATUS (Milestone 3): PLANNED ONLY. This file contains steps written as comments. No behaviour is implemented yet.
+// COMPLETED CODE: js/movies.js (the "movies" and "genres" data).
+
+// ===== 1. VARIABLES AND OBJECTS ===== //
+// Already available from movie.js:
+// - genres: array of 6 genre objects (id and title)
+// - movies: array of 24 movies objects (id, title, genre, poster and description)
+
+// To create here:
+// - STORAGE_KEY: const string "mtm6302-movie-night-cava0143"
+// - slectedGenre: string or null. Start as null.
+// - watchedIds: array of movie id strings. Starts as []. (F4 optional)
+// - currentMovie: movie object or null. The movie shown in the expanded view, so its Already Watched? button knows which movie to mark. Not saved.
+
+// Shape of the saved data (one object stored as JSON): { selectedGenre: "Comedy", watchedIds: ["the-hangover-2009"] }
+
+
+// ===== 2. SELECT DOM ELEMENTS ===== //
+// Select each element once and store it in a variable:
+// - genre buttons: all elements with the class "genre-btn"
+// - status message: #status-message
+// - generate button: #generate-btn
+// - result area: #result-area
+// - result poster, title and description: #result-poster, #result-title, #result-description
+// - generate again button: #generate-again-btn
+// - already watched button (result): #watched-btn
+// - result message: #result-message
+// - no movies message: #no-movies-message
+// - movie grid: #movie-grid
+// - details view: #details-view
+// - details poster, title, genre, description: #details-poster, #details-title, #details-genre, #details-description
+// - close button: #close-details-btn
+// - already watched button (details): #details-watched-btn
+// - details message: #details-message
+// - clear button: #clear-btn
+// (Use the ids that exist in index.html.)
+
+
+// ===== 3. STARTUP (runs when the page loads) ===== //
+// 1. Set the starting values: selectedGenre = null, watchedIds = [], currentMovie = null
+// 2. Call loadSavedData(), which does:
+//      a. Read the text saved under STORAGE_KEY in Local Storage
+//      b. If nothing is saved, keep the starting values and stop
+//      c. If something is saved, convert the text back into an object (JSON)
+//      d. set selectedGenre and watchedIds from the saved object
+// 3. Call showBrowseGrid() to create the 24 movie cards
+// 4. Call updateGenreDisplay() to highlight the restores genre (if there's any), enable or disable the Generate button, and show the matching message
+// 5. Keep the result area, the "no movies" message and the details view hidden. The last generated movie i not restored
+// 6. Connect the event listeners (next section below - section 4)
+
+
+// ===== 4. DOM EVENT LISTENERS ===== //
+// Each line says: event on element -> function it calls
+// - click on each genr button -> selectedGenre(genre name from data-genre)
+// - click on Generate -> generateMovie()
+// - click on Generate Again -> generateMovie() (same function, so the rule are not repeated)
+// - click Already Watched? in the result -> markAsWatched(currentMovie.id)
+// F4 (Optional) //
+// - click inside the movie grid -> find the clicked card with .closest("movie-card"), read its data-id, then call openMovieDetails(id). One listener on the grid works for all 24 cards, even though they're not created by JS
+//- click on Close -> closeMovieDetails()
+//- click on Already Watched? in the details view -> markAsWatched(id read from the button's data-id, which openMovieDetails() sets)
+// End of F4 (Optional) //
+
+// - click on Clear Saved Data - > clearSavedData()
+
+// ==================================================== //
+
+// ===== JS CODE ===== //
 const genres = [
   { id: "Comedy", title: "Comedy" },
   { id: "Drama", title: "Drama" },
