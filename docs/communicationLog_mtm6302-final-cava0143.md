@@ -1,6 +1,6 @@
 # Communication Log \| Movie Night Generator
 
-| **11/20/26, 11:09 AM** |
+| **11/20/26, 11:09 AM** |  |  |
 | :---- | ----- | ----- |
 | Hi Sam\! I was assigned by the professor to be the developer for your app. I'm really happy to be working on your proposal. We've worked together before, and it's always a great collaboration. I'm excited for the next steps\! For now, I just wanted to reach out to let you know I'm your developer and check if this summary of your app idea matches what you envisioned: "A responsive, cinema-inspired web application designed to help users quickly decide what to watch by recommending random movies based on their preferred genre, complete with local browsing and watched-history tracking." I'll reach back out as I get started and move forward with the work. Best, Gabi |  |  |
 | **11/20/26, 1:51 PM** |  |  |
