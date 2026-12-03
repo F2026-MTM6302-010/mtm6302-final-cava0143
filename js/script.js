@@ -70,7 +70,82 @@
 
 // - click on Clear Saved Data - > clearSavedData()
 
+
+// ===== 5. FUNCTIONS: SAVING AND LOADING ===== //
+// loadSavedData(): steps are listed above in section 3, step 2
+
+// savedata()
+// 1. Put selectedGenre and watchedIds in one object
+// 2. Convert it to text (JSON) and store it in Local Storage under STORAGE_KEY
+// Called after the genre changes and after a movie is marked as watched
+
+
+// ===== 6. F1: GENRE SELECTION ===== //
+// selectGenre(genre): runs when a genre button is clicked
+// 1. If genre is already selectedGenre, set selectedGenre to null (deselect). Otherwise set selectedGenre to genre (replaces any previous selection)
+// 2. Call updateGenreDisplay()
+// 3. Call saveData()
+
+// updateGenreDisplay(): shows the genre state on the page
+// 1. Set aria-pressed to "true" on the button of selectedGenre and "false" on the others (the CSS adds the highlight and the checkmark)
+// 2. If selectedGenre is null: disable Generate and show: "Select your preferred genre to get started!"
+// 3. Otherwise: enable Generate and show "You can now generate a movie!"
+
+
+// ===== 7. F2: MOVIE GENERATOR ===== //
+// generateMovie(): runs for both Generate and Generate Again
+// 1. If selectedGenre is null, stop
+// 2. Make a list of movies with the selected genre whose id is not in watchedIds
+// 3. If the list is empty: hide the resultl area, show "No more movies available in this genre. Try another genre!" and stop
+// 4. Otherwise: hide that message, pick one movie at random from the list, store it in currentMovie and call showMovie(currentMovie)
+// No saving needed
+
+// showMovie(movie)
+// 1. Fill the result poster (with alt text), title and description
+// 2. Clear the result message
+// 3. Show the result area (it contains Generate Again and Already Watched?)
+
+
+// ===== 8. F3: MOVIE DETAILS ===== //
+// showBrowseGrid()
+// 1. Empty the grid
+// 2. For each movie: skip it if is missing title, poster, description or genre. Otherwise create a card button (class "movie-card", data-id = movie.id) with the poster, the title and a Watched badge
+// 3. Show the badge only if the movie's id is in watchedIds (F4, optional)
+// 4. Add the card to the grid
+// Called at startup, after marking a movie as watched, and after clearing
+
+// openMovieDetails(movieId)
+// 1. Find the movie with that id. If none is found, stop
+// 2. Fill the details view: poster, title, genre and description
+// 3. Save movieId in the data-id of the details Already Watched? button
+//  4. Clear the details message and show the details view
+
+// closeMovieDetails()
+// 1. Hide the details view and return focus to the grid
+//  The same movie can be opened again
+
+
+// ===== 9. F4: ALREADY WATCHED (OPTIONAL) ===== //
+// 1. If movieId is no in watchedIds yet, add it (no duplicates, no error)
+// 2. Call saveData() and showBrowseGrid() - the card gets Watched badge
+// 3. Show "Movie removed from list!" in the details message if the details view is open, otherwise in the result message. Generate Again stays available in the result area; the details view has no Generate Again.
+//  The movie is now excluded from generateMovie()
+
+
+// ===== 10. CLEAR SAVED DATA ===== //
+// clearSavedData()
+// 1. Ask for confirmation with confirm(). If the user cancels, stop
+// 2. If confirmed: remove STORAGE_KEY from Local Storage and set selectedGenre to null, watchedIds to [] and currentMovie to null
+// 3. Hide the result area and the details view, then call showbroseGrid() and updateGenreDisplay()
+// 4. Show "Your saved information has been cleared!" in the status message
+// 5. Do not call saveData(), so the cleared state stays after a refresh
+
+
+// There's no API used. The client's brief says the app will not use an API.
+
+
 // ==================================================== //
+
 
 // ===== JS CODE ===== //
 const genres = [
