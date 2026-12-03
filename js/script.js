@@ -4,15 +4,15 @@
 // COMPLETED CODE: js/movies.js (the "movies" and "genres" data).
 
 // ===== 1. VARIABLES AND OBJECTS ===== //
-// Already available from movie.js:
+// Already available from movies.js:
 // - genres: array of 6 genre objects (id and title)
 // - movies: array of 24 movies objects (id, title, genre, poster and description)
 
 // To create here:
 // - STORAGE_KEY: const string "mtm6302-movie-night-cava0143"
-// - slectedGenre: string or null. Start as null.
+// - selectedGenre: string or null. Start as null.
 // - watchedIds: array of movie id strings. Starts as []. (F4 optional)
-// - currentMovie: movie object or null. The movie shown in the expanded view, so its Already Watched? button knows which movie to mark. Not saved.
+// - currentMovie: movie object or null. The movie shown in the result area after clicking Generate. Starts as null. Not saved.
 
 // Shape of the saved data (one object stored as JSON): { selectedGenre: "Comedy", watchedIds: ["the-hangover-2009"] }
 
@@ -56,20 +56,19 @@
 // - click on each genr button -> selectedGenre(genre name from data-genre)
 // - click on Generate -> generateMovie()
 // - click on Generate Again -> generateMovie() (same function, so the rule are not repeated)
-// - click Already Watched? in the result -> markAsWatched(currentMovie.id)
-// F4 (Optional) //
 // - click inside the movie grid -> find the clicked card with .closest("movie-card"), read its data-id, then call openMovieDetails(id). One listener on the grid works for all 24 cards, even though they're not created by JS
 //- click on Close -> closeMovieDetails()
+// - click on Clear Saved Data - > clearSavedData()
+// F4 (Optional) //
+// - click Already Watched? in the result -> markAsWatched(currentMovie.id)
 //- click on Already Watched? in the details view -> markAsWatched(id read from the button's data-id, which openMovieDetails() sets)
 // End of F4 (Optional) //
-
-// - click on Clear Saved Data - > clearSavedData()
 
 
 // ===== 5. FUNCTIONS: SAVING AND LOADING ===== //
 // loadSavedData(): steps are listed above in section 3, step 2
 
-// savedata()
+// saveData()
 // 1. Put selectedGenre and watchedIds in one object
 // 2. Convert it to text (JSON) and store it in Local Storage under STORAGE_KEY
 // Called after the genre changes and after a movie is marked as watched
@@ -121,7 +120,8 @@
 
 
 // ===== 9. F4: ALREADY WATCHED (OPTIONAL) ===== //
-// 1. If movieId is no in watchedIds yet, add it (no duplicates, no error)
+// markAsWatched(movieId)
+// 1. If movieId is not in watchedIds yet, add it (no duplicates, no error)
 // 2. Call saveData() and showBrowseGrid() - the card gets Watched badge
 // 3. Show "Movie removed from list!" in the details message if the details view is open, otherwise in the result message. Generate Again stays available in the result area; the details view has no Generate Again.
 //  The movie is now excluded from generateMovie()
@@ -131,7 +131,7 @@
 // clearSavedData()
 // 1. Ask for confirmation with confirm(). If the user cancels, stop
 // 2. If confirmed: remove STORAGE_KEY from Local Storage and set selectedGenre to null, watchedIds to [] and currentMovie to null
-// 3. Hide the result area and the details view, then call showbroseGrid() and updateGenreDisplay()
+// 3. Hide the result area and the details view, then call showBrowseGrid() and updateGenreDisplay()
 // 4. Show "Your saved information has been cleared!" in the status message
 // 5. Do not call saveData(), so the cleared state stays after a refresh
 

@@ -16,6 +16,7 @@
 - On wide screens, the Generate button and the status message stay stacked, because they belong to separate sections.
 - The pseudocode adds a helper function, `updateGenreDisplay()`, so the genre rules are not repeated at startup and on click.
 - The Milestone 2 plan said to exclude the last random option. The client confirmed that repeating a movie is allowed, so the plan follows the client.
+- The movie data was first written inside `script.js`. After the published site returned a 404 `movies.js`, I moved it to its own file (`js/movies.js`), as the plan and the HTML already described (as I thought I did from the beginning but I didn't).
 
 ## 3. Remaining JavaScript tasks (in build order)
 1. Show the Browse grid from the movies array.
