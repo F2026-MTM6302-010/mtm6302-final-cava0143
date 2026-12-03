@@ -1,7 +1,7 @@
 # Milestone 3 - Progress Note
 **Project:** Movie Night Generator
 **Developer:** Gabriela Simoes (@gabicsimoes)
-**Live site:** `https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/`
+**Live Site:** `https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/`
 
 ## 1. Completed work
 - **HTML:** all sections are in place: header, genre buttons, status message, Generate button, result area, Browse grid, expanded movie view and Clear Saved Data.
@@ -40,3 +40,11 @@ These states cannot appear together on the normal page, so they were simulated b
 | No more movies | `state_4-no-movies.png` | Remove `hidden` from `#no-movies-message`. |
 | Watched badge | `state_5-watched-badge.png` | Remove `hidden` from a `.watched-badge`. |
 | Expanded view | `state_6-details-view.png` | Remove `hidden` from `#details-view`. |
+
+## Known issues and checks
+- **Known issues:** no interaction works, Generate stays disabled, only 3 sample cards show, and hidden states are visible only through Inspect.
+- **Checks performed:** layout at phone and wide widths with no sideways scrolling; Tab reaches all buttons and cards with a visible focus; images have alt text; no console errors; styles, fonts, images and scripts load on the published site.
+
+## Client communication
+- 11/26/26: the client approved the wireframes in class (see the Milestone 2 communication log).
+- 12/02/26 at 10:43 PM: sent the client the link to the published prototype and asked for feedback. No response so far.

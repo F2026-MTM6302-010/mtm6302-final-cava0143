@@ -27,4 +27,3 @@
 | 12/02/26, 10:43 PM |  |  |
 | :---- | ----- | ----- |
 | Hi Sam\! Quick update on Movie Night Generator: the interface prototype is now published, with the responsive layout (phone and desktop), the 24 movies, and the colours and styles. The buttons don't work yet, because the JavaScript is the next stage. Here is the link: [https\://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/](https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/)  If you have any feedback on the look or layout, I'd love to hear it. No rush\! Gabi |  |  |
-
