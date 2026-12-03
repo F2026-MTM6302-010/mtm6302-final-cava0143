@@ -9,6 +9,7 @@ A responsive, cinema-inspired web application designed to help users quickly dec
 * **Developer:** Gabriela Simoes (`@gabicsimoes`)
 * **Client:** Sam Tyrie
 * **Course:** 26F_MTM6302_010 Web Development with JavaScript
+* **Site URL:** https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/ 
 
 ## Project Overview
 Movie Night Generator helps people who struggle to decide what to watch. Users pick a genre and get a random movie recommendation with its title, poster and description, or browse the full collection and open any movie for more details. The app uses a local collection of 24 movies, with no account or API required, and remembers the user's choices with Local Storage.
@@ -30,3 +31,8 @@ All of the states were tested through 'Inspect' by removing the hidden classes/a
 * [State 4 - No Movies](docs/interface_states/state_4-no-movies.png)
 * [State 5 - Watched Badge](docs/interface_states/state_5-watched-badge.png)
 * [State 6 - Details View](docs/interface_states/state_6-details-view.png)
+
+## Communication Log (`Google Drive or docs/`)
+I'll keep updating and saving this PDF as we exchange new messages and updates. I exported it as a PDF so you can easily view it, just keep in mind it's a work in progress since I've been developing it since Milestone 2.
+* [PDF](docs/communicationLog_mtm6302-final-cava0143.docx.pdf)
+* [.md](docs/communicationLog_mtm6302-final-cava0143.docx.md)
