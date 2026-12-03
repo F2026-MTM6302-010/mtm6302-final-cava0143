@@ -18,6 +18,15 @@ This repository currently contains the planning documents for Milestone 2. The w
 ## Documentation (`docs/`)
 * [Client Project Brief (Milestone 1)](./docs/mtm6302-milestone-1-tyri0004.pdf)
 * [Application Plan and Architecture (Milestone 2)](./docs/mtm6302-milestone-2-cava0143.pdf)
-* [Low-Fidelity Wireframes - Desketop](wireframes/lo-fi_desktop-overview.png)
+* [Low-Fidelity Wireframes - Desktop](wireframes/lo-fi_desktop-overview.png)
 * [Low-Fidelity Wireframes - Phone (Button Disabled)](wireframes/lo-fi_phone_btn-disabled.png)
 * [Low-Fidelity Wireframes - Phone (Button Abled)](wireframes/lo-fi_phone_btn-able.png)
+
+### Interface States (`docs/interface_states/`)
+All of the states were tested through 'Inspect' by removing the hidden classes/attibutes to show how they will look, since there's no JS coded yet.
+* [State 1 - Initial](docs/interface_states/state_1-initial.png)
+* [State 2 - Genre Selected](docs/interface_states/state_2-genre-selected.png)
+* [State 3 - Movie Generated](docs/interface_states/state_3-movie-generated.png)
+* [State 4 - No Movies](docs/interface_states/state_4-no-movies.png)
+* [State 5 - Watched Badge](docs/interface_states/state_5-watched-badge.png)
+* [State 6 - Details View](docs/interface_states/state_6-details-view.png)
