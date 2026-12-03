@@ -9,7 +9,7 @@ A responsive, cinema-inspired web application designed to help users quickly dec
 * **Developer:** Gabriela Simoes (`@gabicsimoes`)
 * **Client:** Sam Tyrie
 * **Course:** 26F_MTM6302_010 Web Development with JavaScript
-* **Site URL:** https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/ 
+* **Site URL:** `https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/` 
 
 ## Project Overview
 Movie Night Generator helps people who struggle to decide what to watch. Users pick a genre and get a random movie recommendation with its title, poster and description, or browse the full collection and open any movie for more details. The app uses a local collection of 24 movies, with no account or API required, and remembers the user's choices with Local Storage.
@@ -24,7 +24,7 @@ This repository currently contains the planning documents for Milestone 2. The w
 * [Low-Fidelity Wireframes - Phone (Button Abled)](wireframes/lo-fi_phone_btn-able.png)
 
 ### Interface States (`docs/interface_states/`)
-All of the states were tested through 'Inspect' by removing the hidden classes/attibutes to show how they will look, since there's no JS coded yet.
+All of the states were tested through 'Inspect' by removing the hidden attibutes to show how they will look, since there's no JS coded yet. These states cannot appear together on the normal page, so they were simulated by editing the HTML attributes (such as `hidden`, `disabled` and `aria-pressed`) in the browser's Inspect tool. No JavaScript is coded yet, so the page does not switch between them on its own.
 * [State 1 - Initial](docs/interface_states/state_1-initial.png)
 * [State 2 - Genre Selected](docs/interface_states/state_2-genre-selected.png)
 * [State 3 - Movie Generated](docs/interface_states/state_3-movie-generated.png)
