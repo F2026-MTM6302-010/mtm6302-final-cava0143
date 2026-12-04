@@ -1,5 +1,4 @@
 # Communication Log \| Movie Night Generator
-
 | **11/20/26, 11:09 AM** |  |  |
 | :---- | ----- | ----- |
 | Hi Sam\! I was assigned by the professor to be the developer for your app. I'm really happy to be working on your proposal. We've worked together before, and it's always a great collaboration. I'm excited for the next steps\! For now, I just wanted to reach out to let you know I'm your developer and check if this summary of your app idea matches what you envisioned: "A responsive, cinema-inspired web application designed to help users quickly decide what to watch by recommending random movies based on their preferred genre, complete with local browsing and watched-history tracking." I'll reach back out as I get started and move forward with the work. Best, Gabi |  |  |
@@ -27,3 +26,5 @@
 | **12/02/26, 10:43 PM** |  |  |
 | :---- | ----- | ----- |
 | Hi Sam\! Quick update on Movie Night Generator: the interface prototype is now published, with the responsive layout (phone and desktop), the 24 movies, and the colours and styles. The buttons don't work yet, because the JavaScript is the next stage. Here is the link: [https\://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/](https://f2026-mtm6302-010.github.io/mtm6302-final-cava0143/)  If you have any feedback on the look or layout, I'd love to hear it. No rush\! Gabi |  |  |
+| **12/02/26, 11:33 PM** |  |  |
+| Hi Gabi\!\!  Looks amazing\! I’m super happy with how you’re doing everything, keep up the awesome work\! |  |  |
