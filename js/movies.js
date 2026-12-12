@@ -34,7 +34,7 @@ const movies = [
     id: "happy-gilmore-2-2025",
     title: "Happy Gilmore 2",
     genre: "Comedy",
-    poster: "images/happy-gilmore-2-2025.jpg",
+    poster: "images/happy-gilmore-2-2025.png",
     description: "Hot-tempered golfer Happy Gilmore comes out of retirement and returns to the course for the people he loves. Expect the same chaos on the green."
   },
   {
@@ -54,10 +54,10 @@ const movies = [
     description: "Two teenagers with cystic fibrosis fall in love in a hospital, but they must keep their distance to stay safe. They decide to bend the rules, one foot at a time."
   },
   {
-    id: "autumn-in-new-york-2000",
+    id: "autumn-in-ny-2000",
     title: "Autumn in New York",
     genre: "Drama",
-    poster: "images/autumn-in-new-york-2000.jpg",
+    poster: "images/autumn-in-ny-2000.jpg",
     description: "A charming New York restaurateur who avoids commitment falls for a young woman who is seriously ill. Their romance changes how he sees love and time."
   },
   {
@@ -77,17 +77,17 @@ const movies = [
 
   // ---- Animation ----
   {
-    id: "inside-out-2-2024",
+    id: "inside-out-2024",
     title: "Inside Out 2",
     genre: "Animation",
-    poster: "images/inside-out-2-2024.jpg",
+    poster: "images/inside-out-2024.jpg",
     description: "Riley is now a teenager, and new emotions like Anxiety arrive in her mind. Joy and the others must learn to share the control panel."
   },
   {
     id: "toy-story-5-2026",
     title: "Toy Story 5",
     genre: "Animation",
-    poster: "images/toy-story-5-2026.jpg",
+    poster: "images/toy-story-5-2026.jpeg",
     description: "Woody, Buzz and Jessie face a new rival for playtime: a children's tablet named Lilypad. Toys meet tech in this new adventure."
   },
   {
@@ -101,7 +101,7 @@ const movies = [
     id: "luca-2021",
     title: "Luca",
     genre: "Animation",
-    poster: "images/luca-2021.jpg",
+    poster: "images/luca-2021.jpeg",
     description: "A young sea monster who looks human on land spends a summer on the Italian Riviera with his new best friend. Together they dream of freedom and a Vespa."
   },
 
