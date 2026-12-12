@@ -212,3 +212,39 @@ function saveData() {
   // Local Storage it's just to save the text, and then convert the object into JSON.stringify
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
 }
+
+// ===== BLOCK 3 - F1: GENRE SELECTION ===== //
+// runs when the user click in the genre btn
+function selectGenre(genre) {
+  // if the user clicked in a genre that was already selected, its unselected wich is null. If not, the new genre replaces the oldest one, so it keeps just the current selected
+  if (genre === selectedGenre) {
+    selectedGenre = null;
+  } else {
+    selectedGenre = genre;
+  }
+  updateGenreDisplay(); // updates the screen
+  saveData();           // save the choice
+}
+
+// Show on the screen which genre is selected
+// This is to be used when it is clicked and also in the open of the page without repeating the code
+function updateGenreDisplay() {
+  // Goes to all the btns, and the choosen genre turns "true" e the other ones turns "false"
+  // CSS uses aria-pressed to paint as pink and put the checkmark
+  genreButtons.forEach(function (button) {
+    if (button.dataset.genre === selectedGenre) {
+      button.setAttribute("aria-pressed", "true");
+    } else {
+      button.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  // No genre: btn generate unactivated | with genre: btn generate activated
+  if (selectedGenre === null) {
+    generateBtn.disabled = true;
+    statusMessage.textContent = "Select your preferred genre to get started!";
+  } else {
+    generateBtn.disabled = false;
+    statusMessage.textContent = "You can now generate a movie!";
+  }
+}
