@@ -213,7 +213,8 @@ function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
 }
 
-// ===== BLOCK 3 - F1: GENRE SELECTION ===== //
+// ===== BLOCK 3 - F1 AND F2 ===== //
+// ===== F1: GENRE SELECTION ===== //
 // runs when the user click in the genre btn
 function selectGenre(genre) {
   // if the user clicked in a genre that was already selected, its unselected wich is null. If not, the new genre replaces the oldest one, so it keeps just the current selected
@@ -247,4 +248,45 @@ function updateGenreDisplay() {
     generateBtn.disabled = false;
     statusMessage.textContent = "You can now generate a movie!";
   }
+}
+
+// ===== F2: MOVIE GENERATOR ===== //
+// It's used for the both btns Generate and Generate Again to do not repeat the code
+function generateMovie() {
+  // just to be safe if there's no genre it doesn't draw anything
+  if (selectedGenre === null) {
+    return;
+  }
+
+  // filter a new list just with the movies of the chosen genre
+  // and which ones it's is not yet in the watched list
+  const availableMovies = movies.filter(function (movie) {
+    return movie.genre === selectedGenre && !watchedIds.includes(movie.id);
+  });
+
+  // if the list is empty, there's nothing to draw, just show the message and stops
+  if (availableMovies.length === 0) {
+    resultArea.hidden = true;
+    noMoviesMessage.hidden = false;
+    return;
+  }
+
+    noMoviesMessage.hidden = true;
+
+  // Math.random() gives a num between 0 and 1 and it multiplies for the lenght of the list
+  // and round down (Math.floor) to get a valid position
+  const randomIndex = Math.floor(Math.random() * availableMovies.length);
+  currentMovie = availableMovies[randomIndex];
+
+  showMovie(currentMovie);
+}
+
+// fill the area with the data of the drawed movie
+function showMovie(movie) {
+  resultPoster.src = movie.poster;
+  resultPoster.alt = "Poster of " + movie.title; // alt text for accessibility purposes
+  resultTitle.textContent = movie.title;
+  resultDescription.textContent = movie.description;
+  resultMessage.hidden = true;  // the "removed" message disappear from the previous draw
+  resultArea.hidden = false;    // show the result area
 }
