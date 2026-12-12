@@ -414,3 +414,47 @@ function clearSavedData() {
 
     // I do not call saveData() here, so that the clean state persists after the page is refreshed.
 }
+
+// ===== BLOCK 5 - EVENTS AND BEGINNING OF THE APP ===== //
+// ===== DOM EVENT LISTENERS ===== //
+// Using the addEventListener as required in the assignment
+
+// It's one listener for each genre btn. The genre name is the one who is in the data-genre
+genreButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    selectGenre(button.dataset.genre);
+  });
+});
+
+// Generate and Generate Again calls the same funtion
+generateBtn.addEventListener("click", generateMovie);
+generateAgainBtn.addEventListener("click", generateMovie);
+
+// Already Watched? result area that marks the drawed movie
+watchedBtn.addEventListener("click", function () {
+  markAsWatched(currentMovie.id);
+});
+
+// A single listener on the grid it works for all 24 cards, even though they were created via JS. `closest` is to find the card that was clicked (the click could have been on the image or the title)
+movieGrid.addEventListener("click", function (event) {
+  const card = event.target.closest(".movie-card");
+  if (card) {
+    openMovieDetails(card.dataset.id);
+  }
+});
+
+closeDetailsBtn.addEventListener("click", closeMovieDetails);
+
+// Already Watched? detail window: the saved id in the btn when its open
+detailsWatchedBtn.addEventListener("click", function () {
+  markAsWatched(detailsWatchedBtn.dataset.id);
+});
+
+// Esc on the keyboard closes the detail window (for accessibility purposes)
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !detailsView.hidden) {
+    closeMovieDetails();
+  }
+});
+
+clearBtn.addEventListener("click", clearSavedData);
