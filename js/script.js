@@ -142,7 +142,7 @@
 // ==================================================== //
 
 // ===== JS CODE ===== //
-// ===== 1. VARIABLES AND OBJECTS ===== //
+// ===== BLOCK 1 - VARIABLES AND OBJECTS ===== //
 // I'm using const because the key of local storage never changes, and it's unique in my project, to avoid mix things up with another data
 const STORAGE_KEY = "mtm6302-movie-night-cava0143";
 
