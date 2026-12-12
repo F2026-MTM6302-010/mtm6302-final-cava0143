@@ -150,3 +150,31 @@ const STORAGE_KEY = "mtm6302-movie-night-cava0143";
 let selectedGenre = null;   // choosen genre (null if none was chosen)
 let watchedIds = [];        // already watched movies ids (F4)
 let currentMovie = null;    // generated movie that shows as a result but it's not save 
+
+// ===== BLOCK 2 - SELECT DOM ELEMENTS ===== //
+// saving eash element in one variable. this is a way to do not search in the page everytime that I need/want to use the element
+const genreButtons = document.querySelectorAll(".genre-btn"); // all genre btns
+const statusMessage = document.querySelector("#status-message");
+const generateBtn = document.querySelector("#generate-btn");
+
+const resultArea = document.querySelector("#result-area");
+const resultPoster = document.querySelector("#result-poster");
+const resultTitle = document.querySelector("#result-title");
+const resultDescription = document.querySelector("#result-description");
+const generateAgainBtn = document.querySelector("#generate-again-btn");
+const watchedBtn = document.querySelector("#watched-btn");
+const resultMessage = document.querySelector("#result-message");
+const noMoviesMessage = document.querySelector("#no-movies-message");
+
+const movieGrid = document.querySelector("#movie-grid");
+
+const detailsView = document.querySelector("#details-view");
+const detailsPoster = document.querySelector("#details-poster");
+const detailsTitle = document.querySelector("#details-title");
+const detailsGenre = document.querySelector("#details-genre");
+const detailsDescription = document.querySelector("#details-description");
+const closeDetailsBtn = document.querySelector("#close-details-btn");
+const detailsWatchedBtn = document.querySelector("#details-watched-btn");
+const detailsMessage = document.querySelector("#details-message");
+
+const clearBtn = document.querySelector("#clear-btn");
