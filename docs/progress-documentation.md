@@ -46,5 +46,4 @@ These states cannot appear together on the normal page, so they were simulated b
 - **Checks performed:** layout at phone and wide widths with no sideways scrolling; Tab reaches all buttons and cards with a visible focus; images have alt text; no console errors; styles, fonts, images and scripts load on the published site.
 
 ## Client communication
-- 11/26/26: the client approved the wireframes in class (see the Milestone 2 communication log).
-- 12/02/26 at 10:43 PM: sent the client the link to the published prototype and asked for feedback. No response so far.
+- All the communication in under `docs/` in a file called communication-log.

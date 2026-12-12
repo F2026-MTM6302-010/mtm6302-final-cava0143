@@ -1,7 +1,7 @@
 // ===== MY JS PLAN ===== //
 // Movie Night Generator - script.js
-// STATUS (Milestone 3): PLANNED ONLY. This file contains steps written as comments. No behaviour is implemented yet.
-// COMPLETED CODE: js/movies.js (the "movies" and "genres" data).
+// STATUS (Final): all the behaviour planned below is implemented in the "JS CODE" section at the bottom of this file.
+// The "movies" and "genres" data are in js/movies.js.
 
 // ===== 1. VARIABLES AND OBJECTS ===== //
 // Already available from movies.js:
@@ -53,11 +53,12 @@
 
 // ===== 4. DOM EVENT LISTENERS ===== //
 // Each line says: event on element -> function it calls
-// - click on each genr button -> selectedGenre(genre name from data-genre)
+// - click on each genre button -> selectGenre(genre name from data-genre)
 // - click on Generate -> generateMovie()
 // - click on Generate Again -> generateMovie() (same function, so the rule are not repeated)
-// - click inside the movie grid -> find the clicked card with .closest("movie-card"), read its data-id, then call openMovieDetails(id). One listener on the grid works for all 24 cards, even though they're not created by JS
+// - click inside the movie grid -> find the clicked card with .closest(".movie-card"), read its data-id, then call openMovieDetails(id). One listener on the grid works for all 24 cards, even though they're created by JS
 //- click on Close -> closeMovieDetails()
+// - keydown on the document -> if the key is Escape and the details view is open, call closeMovieDetails()
 // - click on Clear Saved Data - > clearSavedData()
 // F4 (Optional) //
 // - click Already Watched? in the result -> markAsWatched(currentMovie.id)
@@ -190,7 +191,7 @@ function loadSavedData() {
     return;
   }
 
-   // try/catch: if the saved text is broken, o JSON.parse says error
+   // try/catch: if the saved text is broken, the JSON.parse says error
   // and using the try/catch the page doens't freeze, and goes back with the initial values
   try {
     const savedData = JSON.parse(savedText); // trasnform the text back into an object
@@ -236,7 +237,7 @@ function selectGenre(genre) {
 // Show on the screen which genre is selected
 // This is to be used when it is clicked and also in the open of the page without repeating the code
 function updateGenreDisplay() {
-  // Goes to all the btns, and the choosen genre turns "true" e the other ones turns "false"
+  // Goes to all the btns, and the choosen genre turns "true" and the other ones turns "false"
   // CSS uses aria-pressed to paint as pink and put the checkmark
   genreButtons.forEach(function (button) {
     if (button.dataset.genre === selectedGenre) {
@@ -376,7 +377,7 @@ function markAsWatched(movieId) {
     watchedIds.push(movieId);
   }
 
-  saveData();       // save the updated list salva a lista atualizada
+  saveData();       // save the updated list
   showBrowseGrid(); // redesign the grid so the card can earn the "Watched" badge
 
     // The message appears where the user is: in the details window (if it is open) or in the results area.
