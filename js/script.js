@@ -178,3 +178,37 @@ const detailsWatchedBtn = document.querySelector("#details-watched-btn");
 const detailsMessage = document.querySelector("#details-message");
 
 const clearBtn = document.querySelector("#clear-btn");
+
+// ===== BLOCK 3 - FUNCTIONS: SAVING AND LOADING ===== //
+// to read what was saved and restore the state when the page opens
+function loadSavedData() {
+  const savedText = localStorage.getItem(STORAGE_KEY);
+
+    // first, check if there's anything saved (but as a first visit there's nothing which is null) so I stop here and keep the initial values
+  if (savedText === null) {
+    return;
+  }
+
+   // try/catch: if the saved text is broken, o JSON.parse says error
+  // and using the try/catch the page doens't freeze, and goes back with the initial values
+  try {
+    const savedData = JSON.parse(savedText); // trasnform the text back into an object
+    // the "|| null" and "|| []" uses initial value if the field doesn't exists in what was saved
+    selectedGenre = savedData.selectedGenre || null;
+    watchedIds = savedData.watchedIds || [];
+  } catch (error) {
+    selectedGenre = null;
+    watchedIds = [];
+  }
+}
+
+// Save the current state and it's called whenever the genre or watched lists change
+function saveData() {
+  // join both values in one single object and like this i can just use just one key
+  const dataToSave = {
+    selectedGenre: selectedGenre,
+    watchedIds: watchedIds
+  };
+  // Local Storage it's just to save the text, and then convert the object into JSON.stringify
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+}
