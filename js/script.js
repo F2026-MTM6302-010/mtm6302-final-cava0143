@@ -290,3 +290,75 @@ function showMovie(movie) {
   resultMessage.hidden = true;  // the "removed" message disappear from the previous draw
   resultArea.hidden = false;    // show the result area
 }
+
+// ===== BLOCK 4 - F3, F4 AND CLEAN ===== //
+// ===== F3: MOVIE DETAILS ===== //
+// Creates all the 24 movie cards from the movies array
+function showBrowseGrid() {
+  movieGrid.innerHTML = ""; // empties the grid and takes off the three cards that I created as example and avoid to duplicate them
+
+  movies.forEach(function (movie) {
+    // to avoid show movie with missing information
+    if (!movie.title || !movie.poster || !movie.description || !movie.genre) {
+      return; // skip this movie and goes to the next 
+    }
+
+    // I am creating the card as a btn to works on the keyboard for tab and enter wihout extra code
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "movie-card";
+    card.dataset.id = movie.id; // to save the id to know for which movie it'll clicked
+
+    // Set the HTML with the cards with movie data
+    card.innerHTML = `
+      <img src="${movie.poster}" alt="Poster of ${movie.title}">
+      <span class="movie-title">${movie.title}</span>
+      <span class="watched-badge" hidden>&#10003; Watched</span>
+    `;
+
+    // Just show the "Watched" badge if the movie is under watched list (F4)
+    if (watchedIds.includes(movie.id)) {
+      card.querySelector(".watched-badge").hidden = false;
+    }
+
+    movieGrid.append(card); // put the card in the grid
+  });
+}
+
+// This is to open the expanded view of the movie
+function openMovieDetails(movieId) {
+  // find in the array the 1st movie with this id
+  const movie = movies.find(function (item) {
+    return item.id === movieId;
+  });
+
+  // if it wasn't find it, stops to avoid error
+  if (!movie) {
+    return;
+  }
+
+  detailsPoster.src = movie.poster;
+  detailsPoster.alt = "Poster of " + movie.title;
+  detailsTitle.textContent = movie.title;
+  detailsGenre.textContent = "Genre: " + movie.genre;
+  detailsDescription.textContent = movie.description;
+
+    // stores the id in the "Already Watched?" btn so it knows which movie to mark
+  detailsWatchedBtn.dataset.id = movie.id;
+
+  detailsMessage.hidden = true;  // clears the message from a previous opening
+  detailsView.hidden = false;    // show the window
+  closeDetailsBtn.focus();       // guides the keyboard focus to the Close button
+}
+
+// Closes the extended vision
+function closeMovieDetails() {
+  detailsView.hidden = true;
+
+  // I return the focus to the card that was open, so that keyboard users don’t lose their place.
+  // The id  of the opened movie was saved in the expanded vision btn
+  const openedCard = movieGrid.querySelector('[data-id="' + detailsWatchedBtn.dataset.id + '"]');
+  if (openedCard) {
+    openedCard.focus();
+  }
+}
