@@ -142,3 +142,11 @@
 // ==================================================== //
 
 // ===== JS CODE ===== //
+// ===== 1. VARIABLES AND OBJECTS ===== //
+// I'm using const because the key of local storage never changes, and it's unique in my project, to avoid mix things up with another data
+const STORAGE_KEY = "mtm6302-movie-night-cava0143";
+
+// also i'm using let for state variable because the value changes while the app is running
+let selectedGenre = null;   // choosen genre (null if none was chosen)
+let watchedIds = [];        // already watched movies ids (F4)
+let currentMovie = null;    // generated movie that shows as a result but it's not save 
