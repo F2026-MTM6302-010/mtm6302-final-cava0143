@@ -77,8 +77,9 @@
 // ===== 6. F1: GENRE SELECTION ===== //
 // selectGenre(genre): runs when a genre button is clicked
 // 1. If genre is already selectedGenre, set selectedGenre to null (deselect). Otherwise set selectedGenre to genre (replaces any previous selection)
-// 2. Call updateGenreDisplay()
-// 3. Call saveData()
+// 2. Hide the result area and the "no movies" message, because they belong to the previous genre
+// 3. Call updateGenreDisplay()
+// 4. Call saveData()
 
 // updateGenreDisplay(): shows the genre state on the page
 // 1. Set aria-pressed to "true" on the button of selectedGenre and "false" on the others (the CSS adds the highlight and the checkmark)
@@ -223,6 +224,11 @@ function selectGenre(genre) {
   } else {
     selectedGenre = genre;
   }
+
+  // hides the previous movie and the "no more movies" message, because they belong to the old genre and would not match the new selection
+  resultArea.hidden = true;
+  noMoviesMessage.hidden = true;
+
   updateGenreDisplay(); // updates the screen
   saveData();           // save the choice
 }
