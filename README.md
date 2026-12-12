@@ -34,8 +34,8 @@ All of the states were tested through 'Inspect' by removing the hidden attibutes
 
 ## Communication Log (`docs/`)
 I'll keep updating and saving this PDF as we exchange new messages and updates. I exported it as a PDF so you can easily view it, just keep in mind it's a work in progress since I've been developing it since Milestone 2.
-* [PDF](docs/communicationLog_mtm6302-final-cava0143.pdf)
-* [.md](docs/communicationLog_mtm6302-final-cava0143.md)
+* [PDF](docs/communication-log_mtm6302-final-cava0143.pdf)
+* [.md](docs/communication-log_mtm6302-final-cava0143.md)
 
 ## Progress Documentation (`docs/`)
 * [Progress Documentation](docs/progress-documentation.md)
