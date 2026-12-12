@@ -362,3 +362,55 @@ function closeMovieDetails() {
     openedCard.focus();
   }
 }
+
+// ===== F4: ALREADY WATCHED ===== //
+function markAsWatched(movieId) {
+  // it's just add if the movie is not in the list, to do not repeat a movie or an error
+  if (!watchedIds.includes(movieId)) {
+    watchedIds.push(movieId);
+  }
+
+  saveData();       // save the updated list salva a lista atualizada
+  showBrowseGrid(); // redesign the grid so the card can earn the "Watched" badge
+
+    // The message appears where the user is: in the details window (if it is open) or in the results area.
+  if (!detailsView.hidden) {
+    detailsMessage.textContent = "Movie removed from list!";
+    detailsMessage.hidden = false;
+  } else {
+    resultMessage.textContent = "Movie removed from list!";
+    resultMessage.hidden = false;
+  }
+}
+
+// ===== CLEAR SAVED DATA ===== //
+function clearSavedData() {
+  // confirms and opens a box with ok or cancel. It returns "true" (ok) or "false" (cancel)
+  const confirmed = confirm("Do you want to clear your saved information?");
+
+  // If the user canceled, nothing changes
+  if (!confirmed) {
+    return;
+  }
+
+  // removeItem deletes just my key, I don't use the localStorage.clear(), because this could cause a situation to delete other projects data
+  localStorage.removeItem(STORAGE_KEY);
+
+  // back to the initial values of the variables
+  selectedGenre = null;
+  watchedIds = [];
+  currentMovie = null;
+
+  // I hide what depends on the old data
+  resultArea.hidden = true;
+  noMoviesMessage.hidden = true;
+  detailsView.hidden = true;
+
+    showBrowseGrid(); // remove all the Watched badges
+    updateGenreDisplay();  // removes the highlighted genre and unactivated the Generate btn
+
+    // this message is to come after the updateGenreDisplay, if not, it'll be the initial message
+  statusMessage.textContent = "Your saved information has been cleared!";
+
+    // I do not call saveData() here, so that the clean state persists after the page is refreshed.
+}
