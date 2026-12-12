@@ -458,3 +458,10 @@ document.addEventListener("keydown", function (event) {
 });
 
 clearBtn.addEventListener("click", clearSavedData);
+
+// ===== STARTUP (runs when the page loads) ===== //
+// Thoughts: 1st I will restore all the saved data, then I design the screen with them
+loadSavedData(); // 1. reads what was saved
+showBrowseGrid(); // 2. creates all the 24 cards with the whatced badge
+updateGenreDisplay(); // 3. highlights the restored genre and adjust the generate btn
+// The results area, the "no movies" message, and the details are already hidden within the HTML from the start.
